@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>متجرك الإلكتروني | تسوق بسهولة</title>
+    <!-- Font Awesome 6 (مجاني للأيقونات) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: خط عربي حديث -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9fafc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* متغيرات الألوان (سهلة التخصيص) */
+        :root {
+            --primary: #2c7da0;
+            --primary-dark: #1f5068;
+            --secondary: #ffb74d;
+            --accent: #e9f0f4;
+            --gray-light: #f1f5f9;
+            --gray-border: #e2e8f0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-card: 20px;
+            --transition: all 0.25s ease;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* الهيدر */
+        .header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 0;
+            backdrop-filter: blur(2px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #1e4a6b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #5a6874;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: var(--gray-light);
+            padding: 10px 18px;
+            border-radius: 60px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .cart-icon:hover {
+            background: #e2e8f0;
+            transform: scale(1.02);
+        }
+
+        .cart-icon i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: #1e2a3e;
+            border-radius: 30px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* قسم المنتجات - شبكة احترافية */
+        .products-section {
+            padding: 48px 0 64px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        /* بطاقة المنتج */
+        .product-card {
+            background: white;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--gray-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f8fafc;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #5a6874;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Tajawal', sans-serif;
+            margin-top: 12px;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-dark);
+            transform: scale(0.98);
+        }
+
+        /* السلة الجانبية (أوف كانفس) */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            background: white;
+            z-index: 1001;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart-sidebar.show {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-border);
+            background: white;
+        }
+
+        .cart-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: #e53e3e;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            background: var(--gray-light);
+            border-radius: 20px;
+            padding: 12px;
+            align-items: center;
+            border: 1px solid #e9edf2;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            background: white;
+            border: 1px solid var(--gray-border);
+            width: 30px;
+            height: 30px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 1rem;
+        }
+
+        .item-qty {
+            font-weight: 700;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e53e3e;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .cart-footer {
+            padding: 20px 24px 30px;
+            border-top: 2px solid var(--gray-border);
+            background: white;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            background: #2c7da0;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-checkout:hover {
+            background: #1f5068;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* زر مسح الكل */
+        .clear-cart-btn {
+            background: #f1f3f5;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            width: 100%;
+            margin-bottom: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* تذييل بسيط */
+        .footer {
+            background: #eef2f6;
+            text-align: center;
+            padding: 24px;
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #4a5b6e;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+            .cart-sidebar {
+                max-width: 100%;
+            }
+            .products-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <h1>متجرك 🛍️</h1>
+            <p>تسوق بذكاء وجودة</p>
+        </div>
+        <div class="cart-icon" id="cartIconBtn">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCountBadge">0</span>
+            <span>السلة</span>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="container products-section">
+        <h2 class="section-title">أحدث المنتجات</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2025 متجرك الإلكتروني | تجربة تسوق سلسة وآمنة</p>
+</footer>
+
+<!-- السلة الجانبية + الخلفية -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2><i class="fas fa-bag-shopping"></i> سلة التسوق</h2>
+        <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+        <!-- سيتم عرض العناصر ديناميكيًا -->
+        <div class="empty-cart-msg">السلة فارغة، أضف بعض المنتجات!</div>
+    </div>
+    <div class="cart-footer">
+        <button class="clear-cart-btn" id="clearCartBtn"><i class="fas fa-trash-alt"></i> تفريغ السلة</button>
+        <div class="cart-total">
+            <span>الإجمالي:</span>
+            <span id="cartTotalPrice">0.00 ر.س</span>
+        </div>
+        <button class="btn-checkout" id="checkoutBtn"><i class="fas fa-credit-card"></i> إتمام الشراء</button>
+    </div>
+</div>
+
+<script>
+    // ---------- قاعدة بيانات المنتجات (سهلة التعديل والإضافة) ----------
+    const products = [
+        { id: 1, name: "سماعات لاسلكية Pro", price: 199, image: "https://picsum.photos/id/1/300/200", desc: "جودة صوت استثنائية" },
+        { id: 2, name: "ساعة ذكية رياضية", price: 350, image: "https://picsum.photos/id/20/300/200", desc: "تتبع اللياقة والتنبيهات" },
+        { id: 3, name: "حقيبة ظهر عصرية", price: 120, image: "https://picsum.photos/id/26/300/200", desc: "مقاومة للماء وخفيفة" },
+        { id: 4, name: "مصباح مكتبي LED", price: 85, image: "https://picsum.photos/id/13/300/200", desc: "إضاءة قابلة للتعديل" },
+        { id: 5, name: "ماوس لاسلكي هادئ", price: 45, image: "https://picsum.photos/id/29/300/200", desc: "تصميم مريح للأيدي" },
+        { id: 6, name: "لوحة مفاتيح ميكانيكية", price: 220, image: "https://picsum.photos/id/96/300/200", desc: "أزرار RGB وأداء عالي" }
+    ];
+
+    // مصفوفة السلة: تخزن objects { productId, name, price, quantity, image }
+    let cart = [];
+
+    // عناصر DOM
+    const productsGrid = document.getElementById('productsGrid');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const cartTotalSpan = document.getElementById('cartTotalPrice');
+    const cartIconBtn = document.getElementById('cartIconBtn');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    // ========== 1. تحميل السلة من localStorage ==========
+    function loadCartFromStorage() {
+        const storedCart = localStorage.getItem('ecomCart');
+        if (storedCart) {
+            try {
+                cart = JSON.parse(storedCart);
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        updateCartUI(); // تحديث كل شيء بناءً على السلة
+    }
+
+    // حفظ السلة في localStorage
+    function saveCartToStorage() {
+        localStorage.setItem('ecomCart', JSON.stringify(cart));
+    }
+
+    // ========== 2. تحديث واجهة السلة بالكامل (العناصر، الإجمالي، العدد) ==========
+    function updateCartUI() {
+        // تحديث أيقونة العدد
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountBadge.innerText = totalItems;
+
+        // تحديث عرض عناصر السلة داخل الصندوق الجانبي
+        if (!cartItemsContainer) return;
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `<div class="empty-cart-msg"><i class="fas fa-cart-plus"></i> سلة التسوق فارغة، أضف منتجاتك المفضلة!</div>`;
+            cartTotalSpan.innerText = `0.00 ر.س`;
+            return;
+        }
+
+        let cartHTML = '';
+        let total = 0;
+
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            cartHTML += `
+                <div class="cart-item" data-id="${item.productId}">
+                    <img class="cart-item-img" src="${item.image}" alt="${item.name}" loading="lazy">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${escapeHtml(item.name)}</div>
+                        <div class="cart-item-price">${item.price.toFixed(2)} ر.س</div>
+                        <div class="cart-item-actions">
+                            <button class="qty-btn dec-qty" data-id="${item.productId}">-</button>
+                            <span class="item-qty">${item.quantity}</span>
+                            <button class="qty-btn inc-qty" data-id="${item.productId}">+</button>
+                            <button class="remove-item" data-id="${item.productId}"><i class="fas fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <div style="font-weight:700; min-width:60px; text-align:left;">${itemTotal.toFixed(2)} ر.س</div>
+                </div>
+            `;
+        });
+
+        cartItemsContainer.innerHTML = cartHTML;
+        cartTotalSpan.innerText = `${total.toFixed(2)} ر.س`;
+
+        // إضافة أحداث للأزرار الموجودة في السلة (الكمية، الحذف)
+        document.querySelectorAll('.dec-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prodId = parseInt(btn.getAttribute('data-id'));
+                updateQuantity(prodId, -1);
+            });
+        });
+        document.querySelectorAll('.inc-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prodId = parseInt(btn.getAttribute('data-id'));
+                updateQuantity(prodId, 1);
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prodId = parseInt(btn.getAttribute('data-id'));
+                removeItemFromCart(prodId);
+            });
+        });
+    }
+
+    // تحديث كمية منتج معين
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(item => item.productId === productId);
+        if (index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if (newQty <= 0) {
+                // حذف المنتج إذا أصبحت الكمية صفر
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            saveCartToStorage();
+            updateCartUI();
+            // إعادة عرض المنتجات في الصفحة الرئيسية (لتحديث حالة الأزرار لا حاجة لكن نضمن تكامل)
+            // لا حاجة لإعادة بناء الشبكة، لكن لو أردنا زر "تمت الإضافة"؟ فقط تحديث السلة
+        }
+    }
+
+    function removeItemFromCart(productId) {
+        cart = cart.filter(item => item.productId !== productId);
+        saveCartToStorage();
+        updateCartUI();
+        showToastMessage("تم إزالة المنتج من السلة", "info");
+    }
+
+    // ========== 3. إضافة منتج إلى السلة ==========
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find(item => item.productId === productId);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                productId: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1,
+                image: product.image
+            });
+        }
+        saveCartToStorage();
+        updateCartUI();
+        // إشعار بسيط (رسالة عائمة أو تنبيه خفيف)
+        showToastMessage(`تم إضافة ${product.name} إلى السلة ✨`, "success");
+    }
+
+    // إظهار رسالة منبثقة بسيطة (تحسين تجربة المستخدم)
+    function showToastMessage(message, type = "success") {
+        // إنشاء عنصر toast مؤقت
+        const toast = document.createElement('div');
+        toast.innerText = message;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.right = '20px';
+        toast.style.backgroundColor = type === 'success' ? '#2c7da0' : '#e67e22';
+        toast.style.color = '#fff';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '50px';
+        toast.style.fontWeight = '500';
+        toast.style.zIndex = '2000';
+        toast.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+        toast.style.direction = 'rtl';
+        toast.style.fontFamily = 'Tajawal, sans-serif';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    // ========== 4. عرض المنتجات في الصفحة الرئيسية (ديناميكي) ==========
+    function renderProducts() {
+        if (!productsGrid) return;
+        let productsHTML = '';
+        products.forEach(product => {
+            productsHTML += `
+                <div class="product-card">
+                    <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+                    <div class="product-info">
+                        <h3 class="product-title">${escapeHtml(product.name)}</h3>
+                        <p style="color:#64748b; font-size:0.85rem; margin-bottom:6px;">${escapeHtml(product.desc)}</p>
+                        <div class="product-price">${product.price.toFixed(2)} <span>ر.س</span></div>
+                        <button class="btn-add" data-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        productsGrid.innerHTML = productsHTML;
+
+        // إضافة أحداث أزرار الإضافة
+        document.querySelectorAll('.btn-add').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prodId = parseInt(btn.getAttribute('data-id'));
+                addToCart(prodId);
+                // اهتزاز خفيف للأيقونة (تحسين بسيط)
+                const cartBadge = document.getElementById('cartCountBadge');
+                cartBadge.style.transform = 'scale(1.2)';
+                setTimeout(() => { if(cartBadge) cartBadge.style.transform = 'scale(1)'; }, 200);
+            });
+        });
+    }
+
+    // دالة مساعدة لتفادي XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // ========== 5. تفريغ السلة بالكامل ==========
+    function clearCart() {
+        if (cart.length === 0) {
+            showToastMessage("السلة فارغة بالفعل", "info");
+            return;
+        }
+        cart = [];
+        saveCartToStorage();
+        updateCartUI();
+        showToastMessage("تم تفريغ السلة بالكامل", "success");
+    }
+
+    // إتمام الشراء (محاكاة)
+    function checkout() {
+        if (cart.length === 0) {
+            showToastMessage("السلة فارغة، أضف منتجات أولاً!", "info");
+            return;
+        }
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toFixed(2);
+        showToastMessage(`شكراً لتسوقك! 💳 إجمالي الطلب: ${total} ر.س (محاكاة)`, "success");
+        // يمكن تفريغ السلة بعد الشراء اختياريًا (اخترنا عدم التفريغ تلقائيًا)
+        // إذا أردت مسح السلة بعد الشراء يمكن إلغاء التعليق التالي:
+        // cart = []; saveCartToStorage(); updateCartUI();
+        // لكن الأفضل إبقاء السلة كما هي لحين إعادة تحميل الصفحة أو مسح يدوي
+        // لكن لتحسين تجربة المستخدم: نغلق السلة بعد محاكاة الشراء
+        closeSidebar();
+    }
+
+    // التحكم في فتح / إغلاق السلة الجانبية
+    function openSidebar() {
+        cartSidebar.classList.add('show');
+        cartOverlay.classList.add('show');
+        // تحديث السلة قبل الفتح (للتأكد من أحدث البيانات)
+        updateCartUI();
+    }
+    function closeSidebar() {
+        cartSidebar.classList.remove('show');
+        cartOverlay.classList.remove('show');
+    }
+
+    // ========== 6. تهيئة الأحداث العامة ==========
+    function initEventListeners() {
+        if (cartIconBtn) cartIconBtn.addEventListener('click', openSidebar);
+        if (closeCartBtn) closeCartBtn.addEventListener('click', closeSidebar);
+        if (cartOverlay) cartOverlay.addEventListener('click', closeSidebar);
+        if (clearCartBtn) clearCartBtn.addEventListener('click', clearCart);
+        if (checkoutBtn) checkoutBtn.addEventListener('click', checkout);
+    }
+
+    // ========== بدء التطبيق ==========
+    function init() {
+        renderProducts();         // عرض شبكة المنتجات
+        loadCartFromStorage();    // تحميل السلة من localStorage وعرضها
+        initEventListeners();     // الأحداث الأساسية
+    }
+
+    init();
+</script>
+</body>
+  </html>
